@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f7f7f7; padding: 16px; max-width: 390px; margin: 0 auto; }
+  .section { background: #fff; border-radius: 12px; padding: 20px 16px; }
+  .section-title { font-size: 17px; font-weight: 700; margin-bottom: 16px; }
+  .cards { display: flex; gap: 10px; margin-bottom: 16px; }
+  .card { flex: 1; border: 1px solid #e0e0e0; border-radius: 10px; padding: 14px 12px; }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .card-icon { font-size: 20px; }
+  .card-animal { font-size: 15px; font-weight: 600; }
+  .badge { font-size: 11px; font-weight: 600; color: #2e7d32; background: #e8f5e9; padding: 2px 8px; border-radius: 4px; margin-left: auto; }
+  .fee-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 13px; color: #444; }
+  .fee-row + .fee-row { border-top: 1px solid #f0f0f0; }
+  .fee-value { font-weight: 600; color: #1a1a1a; }
+  .restrictions { margin-top: 4px; padding-top: 16px; border-top: 1px solid #e0e0e0; }
+  .restrictions-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .restrictions-text { font-size: 12px; color: #666; line-height: 1.5; }
+  .toggle { font-size: 12px; color: #a82e2b; font-weight: 500; cursor: pointer; margin-top: 6px; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="section">
+  <div class="section-title">Pets</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🐕</span>
+        <span class="card-animal">Dogs</span>
+        <span class="badge">Allowed</span>
+      </div>
+      <div class="fee-row">
+        <span>Monthly rent</span>
+        <span class="fee-value">$60</span>
+      </div>
+      <div class="fee-row">
+        <span>One-time fee</span>
+        <span class="fee-value">$500</span>
+      </div>
+      <div class="fee-row">
+        <span>Deposit</span>
+        <span class="fee-value">$0</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-icon">🐈</span>
+        <span class="card-animal">Cats</span>
+        <span class="badge">Allowed</span>
+      </div>
+      <div class="fee-row">
+        <span>Monthly rent</span>
+        <span class="fee-value">$60</span>
+      </div>
+      <div class="fee-row">
+        <span>One-time fee</span>
+        <span class="fee-value">$500</span>
+      </div>
+      <div class="fee-row">
+        <span>Deposit</span>
+        <span class="fee-value">$0</span>
+      </div>
+    </div>
+  </div>
+  <div class="restrictions">
+    <div class="restrictions-title">Restrictions</div>
+    <div class="restrictions-text" id="restrictions">
+      Limit of 2 pets per apartment. Breed restrictions apply. Monthly nonrefundable pet rent is $30, paid with full rent payment.
+    </div>
+    <span class="toggle" onclick="toggleRestrictions()">Show full policy</span>
+  </div>
+</div>
+
+<script>
+let expanded = false;
+const short = 'Limit of 2 pets per apartment. Breed restrictions apply. Monthly nonrefundable pet rent is $30, paid with full rent payment.';
+const full = 'There is a limit of two pets per apartment, and pets are limited by breed. A minimum nonrefundable pet fee of $500.00 per pet is due upon move in or when getting a pet payable online payment portal or eMoney order. Monthly nonrefundable pet rent is $30.00 which must be paid with full rent payment using the resident online payment portal or eMoney order.';
+
+function toggleRestrictions() {
+  expanded = !expanded;
+  document.getElementById('restrictions').textContent = expanded ? full : short;
+  document.querySelector('.toggle').textContent = expanded ? 'Show less' : 'Show full policy';
+}
+</script>
+</body>
+</html>
